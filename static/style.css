@@ -1,0 +1,144 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.current-rf {
+    background: #e8f4fd;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.current-rf h2 {
+    margin: 0;
+    color: #1976d2;
+}
+
+#current-rf {
+    font-size: 2em;
+    font-weight: bold;
+    color: #0d47a1;
+}
+
+.add-layer-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.layer-type-selector {
+    margin-bottom: 20px;
+}
+
+.layer-type-selector label {
+    display: inline-block;
+    margin-right: 20px;
+    font-weight: 500;
+}
+
+.layer-params {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.param-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.param-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.param-group input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background: #1565c0;
+}
+
+#reset-btn {
+    background: #d32f2f;
+}
+
+#reset-btn:hover {
+    background: #c62828;
+}
+
+.layers-list {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.layer-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: white;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    border-left: 4px solid #1976d2;
+}
+
+.layer-number {
+    font-weight: bold;
+    margin-right: 10px;
+    color: #1976d2;
+}
+
+.layer-desc {
+    flex: 1;
+    font-family: 'Courier New', monospace;
+}
+
+.layer-rf {
+    font-weight: bold;
+    color: #0d47a1;
+}
+
+.no-layers {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}

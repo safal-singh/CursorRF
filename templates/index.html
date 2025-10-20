@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network Receptive Field Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Neural Network Receptive Field Calculator</h1>
+        
+        <div class="current-rf">
+            <h2>Current Receptive Field: <span id="current-rf">1</span></h2>
+        </div>
+        
+        <div class="add-layer-section">
+            <h3>Add Layer</h3>
+            
+            <div class="layer-type-selector">
+                <label>
+                    <input type="radio" name="layer-type" value="conv" checked>
+                    Convolutional Layer
+                </label>
+                <label>
+                    <input type="radio" name="layer-type" value="maxpool">
+                    Max Pooling Layer
+                </label>
+            </div>
+            
+            <div id="conv-params" class="layer-params">
+                <div class="param-group">
+                    <label for="kernel-size">Kernel Size:</label>
+                    <input type="number" id="kernel-size" value="3" min="1">
+                </div>
+                <div class="param-group">
+                    <label for="conv-stride">Stride:</label>
+                    <input type="number" id="conv-stride" value="1" min="1">
+                </div>
+                <div class="param-group">
+                    <label for="padding">Padding:</label>
+                    <input type="number" id="padding" value="0" min="0">
+                </div>
+            </div>
+            
+            <div id="maxpool-params" class="layer-params" style="display: none;">
+                <div class="param-group">
+                    <label for="pool-size">Pool Size:</label>
+                    <input type="number" id="pool-size" value="2" min="1">
+                </div>
+                <div class="param-group">
+                    <label for="pool-stride">Stride:</label>
+                    <input type="number" id="pool-stride" value="2" min="1">
+                </div>
+            </div>
+            
+            <button id="add-layer-btn">Add Layer</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+        
+        <div class="layers-list">
+            <h3>Added Layers</h3>
+            <div id="layers-container">
+                <p class="no-layers">No layers added yet</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Layer type switching
+        document.querySelectorAll('input[name="layer-type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const convParams = document.getElementById('conv-params');
+                const maxpoolParams = document.getElementById('maxpool-params');
+                
+                if (this.value === 'conv') {
+                    convParams.style.display = 'block';
+                    maxpoolParams.style.display = 'none';
+                } else {
+                    convParams.style.display = 'none';
+                    maxpoolParams.style.display = 'block';
+                }
+            });
+        });
+        
+        // Add layer functionality
+        document.getElementById('add-layer-btn').addEventListener('click', function() {
+            const layerType = document.querySelector('input[name="layer-type"]:checked').value;
+            let data = { type: layerType };
+            
+            if (layerType === 'conv') {
+                data.kernel_size = parseInt(document.getElementById('kernel-size').value);
+                data.stride = parseInt(document.getElementById('conv-stride').value);
+                data.padding = parseInt(document.getElementById('padding').value);
+            } else if (layerType === 'maxpool') {
+                data.pool_size = parseInt(document.getElementById('pool-size').value);
+                data.stride = parseInt(document.getElementById('pool-stride').value);
+            }
+            
+            fetch('/add_layer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                updateDisplay(data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error adding layer');
+            });
+        });
+        
+        // Reset functionality
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            fetch('/reset', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                updateDisplay({ layers: [], current_rf: 1 });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error resetting calculator');
+            });
+        });
+        
+        function updateDisplay(data) {
+            // Update current RF
+            document.getElementById('current-rf').textContent = data.current_rf;
+            
+            // Update layers list
+            const container = document.getElementById('layers-container');
+            if (data.layers && data.layers.length > 0) {
+                container.innerHTML = data.layers.map((layer, index) => {
+                    let layerDesc = '';
+                    if (layer.type === 'Conv2D') {
+                        layerDesc = `Conv2D(kernel=${layer.kernel_size}, stride=${layer.stride}, padding=${layer.padding})`;
+                    } else if (layer.type === 'MaxPool2D') {
+                        layerDesc = `MaxPool2D(pool_size=${layer.pool_size}, stride=${layer.stride})`;
+                    }
+                    return `<div class="layer-item">
+                        <span class="layer-number">${index + 1}.</span>
+                        <span class="layer-desc">${layerDesc}</span>
+                        <span class="layer-rf">RF: ${layer.rf}</span>
+                    </div>`;
+                }).join('');
+            } else {
+                container.innerHTML = '<p class="no-layers">No layers added yet</p>';
+            }
+        }
+        
+        // Load initial state
+        fetch('/get_layers')
+            .then(response => response.json())
+            .then(data => {
+                updateDisplay(data);
+            });
+    </script>
+</body>
+</html>
