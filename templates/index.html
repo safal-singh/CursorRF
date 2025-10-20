@@ -5,6 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neural Network Receptive Field Calculator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        :root { color-scheme: dark; }
+        html, body { background: #0b0e12 !important; color: #e5e7eb !important; }
+        .container { background: #111827 !important; color: inherit !important; }
+        h1, h2, h3 { color: #f3f4f6 !important; }
+        label { color: #e5e7eb !important; }
+
+        /* Inputs */
+        input[type="number"], input[type="text"], select {
+            background: #0f172a !important;
+            color: #e5e7eb !important;
+            border: 1px solid #334155 !important;
+        }
+
+        /* Buttons */
+        button {
+            background: #2563eb !important;
+            color: #f8fafc !important;
+            border: 1px solid #1d4ed8 !important;
+            cursor: pointer;
+        }
+        button#reset-btn {
+            background: #ef4444 !important;
+            border-color: #dc2626 !important;
+        }
+        button:hover { filter: brightness(1.1); }
+
+        /* Lists and items */
+        .no-layers { color: #94a3b8 !important; }
+        .layer-item {
+            background: #0f172a !important;
+            border: 1px solid #334155 !important;
+        }
+        .layer-number, .layer-desc, .layer-rf { color: inherit !important; }
+        .layer-type-selector label { color: inherit !important; }
+
+        /* Accents */
+        .current-rf span#current-rf { color: #a78bfa !important; }
+    </style>
 </head>
 <body>
     <div class="container">
